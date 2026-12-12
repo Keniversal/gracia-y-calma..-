@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Gracia & Calma</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5F0">
+<style>
+:root {
+  --bg: #F7F5F0;
+  --card: #FFFFFF;
+  --line: #E6E2D8;
+  --ink: #23302B;
+  --sage: #4F6D5A;
+  --gold: #B89B5E;
+  --mute: #6B7770;
+  --sage-soft: #E9EFEA;
+  --gold-soft: #F4EDDB;
+  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.5;
+}
+body {
+  padding-top: env(safe-area-inset-top, 0);
+}
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 18px calc(96px + env(safe-area-inset-bottom, 0));
+}
+.view {
+  display: none;
+}
+.view.on {
+  display: block;
+}
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  margin: 0;
+  letter-spacing: -.01em;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.15;
+}
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+}
+h3 {
+  font-size: 1.1rem;
+}
+p {
+  margin: 0;
+}
+.mute {
+  color: var(--mute);
+  font-size: .95rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+  margin-top: 16px;
+}
+.btn {
+  font: inherit;
+  font-weight: 600;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 14px;
+  border: 1px solid var(--sage);
+  background: var(--sage);
+  color: #fff;
+  cursor: pointer;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--sage);
+}
+.btn.gold {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #fff;
+}
+.btn:active {
+  transform: scale(.98);
+}
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+input, textarea, select {
+  font: inherit;
+  color: var(--ink);
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 12px;
+  padding: 13px 14px;
+  min-height: 50px;
+}
+textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.chip {
+  font: inherit;
+  font-size: .95rem;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.chip.on {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #fff;
+}
+.chip.gold.on {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+/* Inicio */
+.phrase {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  line-height: 1.45;
+  margin-top: 10px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+}
+.stat b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.9rem;
+  font-weight: 500;
+  color: var(--sage);
+}
+.stat.g b {
+  color: var(--gold);
+}
+.go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-top: 12px;
+  cursor: pointer;
+  min-height: 64px;
+}
+.go span {
+  color: var(--mute);
+  font-size: .92rem;
+  display: block;
+}
+/* Frasco */
+.jarwrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+.jar {
+  position: relative;
+  width: 200px;
+  height: 230px;
+}
+.jar .lid {
+  position: absolute;
+  top: 0;
+  left: 34px;
+  right: 34px;
+  height: 20px;
+  border-radius: 8px 8px 4px 4px;
+  background: var(--gold);
+}
+.jar .body {
+  position: absolute;
+  top: 22px;
+  bottom: 0;
+  left: 6px;
+  right: 6px;
+  border: 2px solid var(--line);
+  border-radius: 26px 26px 40px 40px;
+  background: linear-gradient(#fff, #FBFAF6);
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 12px;
+}
+.dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sage);
+  opacity: .9;
+}
+.dot.logro {
+  background: var(--gold);
+}
+.jarcount {
+  text-align: center;
+  margin-top: 10px;
+}
+.note {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.note:first-child {
+  border-top: 0;
+}
+.tag {
+  flex: none;
+  font-size: .82rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+.tag.logro {
+  background: var(--gold-soft);
+  color: #8A7138;
+}
+.note p {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.note small {
+  display: block;
+  color: var(--mute);
+  margin-top: 2px;
+}
+.del {
+  flex: none;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  font: inherit;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 0 6px;
+}
+/* Metas */
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.meta:first-child {
+  border-top: 0;
+}
+.meta p {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.meta.done p {
+  color: var(--mute);
+  text-decoration: line-through;
+}
+.tick {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--sage);
+  background: #fff;
+  color: #fff;
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.tick.on {
+  background: var(--sage);
+}
+.bar {
+  height: 6px;
+  background: var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+}
+/* Música y Descargas */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.btn-row .btn {
+  flex: 1 1 180px;
+}
+.track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.track:first-child {
+  border-top: 0;
+}
+.track .info {
+  flex: 1;
+  min-width: 0;
+}
+.track .info b {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.round {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--sage);
+  background: var(--sage);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.round.ghost {
+  background: #fff;
+  color: var(--sage);
+}
+.round svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+.player {
+  position: sticky;
+  top: 8px;
+  z-index: 3;
+  display: none;
+}
+.player.on {
+  display: block;
+}
+.notice {
+  background: var(--gold-soft);
+  border: 1px solid #E2D1A6;
+  color: #5D4B22;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: .9rem;
+  margin-top: 12px;
+}
+/* Navegación */
+nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, .96);
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  z-index: 10;
+}
+nav .in {
+  display: flex;
+  width: 100%;
+  max-width: 640px;
+}
+nav button {
+  flex: 1;
+  font: inherit;
+  font-size: .82rem;
+  border: 0;
+  background: none;
+  color: var(--mute);
+  min-height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+}
+nav button svg {
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+nav button.on {
+  color: var(--sage);
+  font-weight: 600;
+}
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0));
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: .95rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: .25s;
+  z-index: 20;
+  max-width: 90%;
+  text-align: center;
+}
+#toast.on {
+  opacity: 1;
+  transform: translateX(-50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+
+<section class="view on" id="v-inicio">
+  <p class="mute" id="fecha"></p>
+  <h1 id="saludo">Hola</h1>
+  <p class="phrase" id="frase"></p>
+  <div class="stats">
+    <div class="stat"><b id="nGra">0</b>momentos de gratitud</div>
+    <div class="stat g"><b id="nLog">0</b>logros guardados</div>
+    <div class="stat" style="grid-column:span 2"><b id="nMet">0 de 0</b>metas cumplidas</div>
+  </div>
+  <button class="go" data-go="gratitud"><div><h3>Frasco de gratitud</h3><span>Guarda lo bueno de hoy</span></div><span>Abrir</span></button>
+  <button class="go" data-go="metas"><div><h3>Mis metas</h3><span>Lo que me propongo, paso a paso</span></div><span>Abrir</span></button>
+  <button class="go" data-go="musica"><div><h3>Música y alabanzas</h3><span>Busca, reproduce y descarga música</span></div><span>Abrir</span></button>
+</section>
+
+<section class="view" id="v-gratitud">
+  <h2>Frasco de gratitud</h2>
+  <p class="mute">Cada momento que guardas llena el frasco.</p>
+  <div class="jarwrap"><div class="jar"><div class="lid"></div><div class="body" id="jar"></div></div></div>
+  <p class="jarcount mute" id="jarCount"></p>
+  <div class="card">
+    <h3>Añadir un motivo de gratitud o logro</h3>
+    <div class="chips" id="tipoSel">
+      <button class="chip on" data-t="gratitud">Gratitud</button>
+      <button class="chip gold" data-t="logro">Logro</button>
+    </div>
+    <textarea id="txt" maxlength="240" placeholder="Hoy agradezco…" style="margin-top:12px" aria-label="Texto del momento"></textarea>
+    <button class="btn" id="addNote" style="margin-top:12px">+ Añadir al frasco</button>
+  </div>
+  <div class="card">
+    <div class="chips" style="margin-top:0" id="fNotas">
+      <button class="chip on" data-f="todas">Todas</button>
+      <button class="chip" data-f="gratitud">Gratitud</button>
+      <button class="chip gold" data-f="logro">Logros</button>
+    </div>
+    <div id="notas" style="margin-top:6px"></div>
+  </div>
+</section>
+
+<section class="view" id="v-metas">
+  <h2>Mis metas</h2>
+  <p class="mute">Lo que me propongo, paso a paso.</p>
+  <div class="card">
+    <div class="bar" style="margin-top:0"><i id="mBar"></i></div>
+    <p class="mute" id="mProg" style="margin-top:8px"></p>
+  </div>
+  <div class="card">
+    <input id="mTxt" maxlength="120" placeholder="Mi meta es…" aria-label="Nueva meta">
+    <button class="btn" id="mAdd" style="margin-top:12px">+ Añadir meta</button>
+  </div>
+  <div class="chips" id="mF">
+    <button class="chip on" data-f="todas">Todas</button>
+    <button class="chip" data-f="pend">Pendientes</button>
+    <button class="chip gold" data-f="hechas">Cumplidas</button>
+  </div>
+  <div class="card" id="mList" style="padding:4px 18px"></div>
+</section>
+
+<section class="view" id="v-musica">
+  <h2>Música y alabanzas</h2>
+  <p class="mute">Busca alabanzas, guarda enlaces y baja en MP4 con un solo toque.</p>
+
+  <div class="card player" id="player">
+    <div><b id="pTitle">—</b><div class="mute" id="pCat"></div></div>
+    <div class="bar"><i id="pBar"></i></div>
+  </div>
+
+  <div class="card">
+    <h3>Buscar música cristiana</h3>
+    <input type="search" id="q" placeholder="Escribe el nombre de la alabanza o cantante…" aria-label="Buscar canción o categoría" style="margin-top:10px">
+    <div class="btn-row">
+      <button type="button" class="btn ghost" id="openSearchBtn">Buscar en YouTube</button>
+      <button type="button" class="btn gold" id="openDlBtn">Bajar enlace en MP4</button>
+    </div>
+    <div class="chips" id="fMus"></div>
+  </div>
+
+  <div class="card" id="lista" style="padding:4px 18px"></div>
+
+  <div class="card">
+    <h3>Guardar enlace de música</h3>
+    <p class="mute" style="margin-top:4px">Pega el enlace de YouTube y guárdalo. Al tocar el botón de descargar, ya lleva tu enlace cargado para bajar en <strong>MP4</strong> sin tener que copiar ni pegar nada.</p>
+    <div class="form-stack">
+      <input type="text" id="mTitleIn" maxlength="100" placeholder="Nombre de la alabanza o canción" aria-label="Nombre de la canción">
+      <select id="mCatIn" aria-label="Categoría de la canción">
+        <option value="Alabanzas de paz">Alabanzas de paz</option>
+        <option value="Instrumental para orar">Instrumental para orar</option>
+        <option value="Himnos clásicos">Himnos clásicos</option>
+      </select>
+      <input type="url" id="mUrlIn" placeholder="Pega aquí el enlace de YouTube…" aria-label="Enlace del audio o video">
+      <button type="button" class="btn gold" id="mAddTrackBtn">+ Guardar en la lista</button>
+    </div>
+    <div class="notice">
+      <strong>Súper fácil:</strong> Cuando tocas <strong>Descargar</strong> en una canción guardada, se abre directo la descarga de ese video en <strong>MP4</strong> (sin pasos extra).
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav><div class="in">
+  <button class="on" data-go="inicio"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+  <button data-go="gratitud"><svg viewBox="0 0 24 24"><path d="M9 3h6v3H9zM7 6h10v2a5 5 0 0 1 1 3v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-8a5 5 0 0 1 1-3z"/></svg>Gratitud</button>
+  <button data-go="metas"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>Metas</button>
+  <button data-go="musica"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Música</button>
+</div></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+let toastT;
+function toast(m) {
+  const t = $('#toast');
+  t.textContent = m;
+  t.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('on'), 2800);
+}
+
+function go(v) {
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]');
+  if (b) go(b.dataset.go);
+});
+
+const FRASES = [
+  "Hoy no tienes que hacerlo todo. Solo lo que hoy toca, con paz.",
+  "Lo pequeño hecho con amor también es grande.",
+  "Descansar es también una forma de confiar.",
+  "Cada mañana trae una gracia nueva.",
+  "Tu paz vale más que tu prisa.",
+  "Agradecer cambia la manera de mirar el día.",
+  "Respira. Ya has llegado hasta aquí."
+];
+
+function inicio() {
+  const d = new Date(), h = d.getHours();
+  $('#fecha').textContent = d.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('#saludo').textContent = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
+  $('#frase').textContent = FRASES[Math.floor(d / 864e5) % FRASES.length];
+  $('#nGra').textContent = notes.filter(n => n.type === 'gratitud').length;
+  $('#nLog').textContent = notes.filter(n => n.type === 'logro').length;
+  $('#nMet').textContent = metas.filter(m => m.done).length + ' de ' + metas.length;
+}
+
+/* Frasco */
+let notes = store.get('gc_notes', []), tipo = 'gratitud', filtro = 'todas';
+$('#tipoSel').addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if (!b) return;
+  tipo = b.dataset.t;
+  $$('#tipoSel .chip').forEach(c => c.classList.toggle('on', c === b));
+  $('#txt').placeholder = tipo === 'logro' ? 'Hoy logré…' : 'Hoy agradezco…';
+});
+$('#fNotas').addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if (!b) return;
+  filtro = b.dataset.f;
+  $$('#fNotas .chip').forEach(c => c.classList.toggle('on', c === b));
+  drawNotes();
+});
+$('#addNote').addEventListener('click', () => {
+  const t = $('#txt').value.trim();
+  if (!t) { toast('Escribe unas palabras antes de añadir.'); $('#txt').focus(); return; }
+  notes.unshift({ id: Date.now(), text: t, type: tipo, date: new Date().toISOString() });
+  store.set('gc_notes', notes);
+  $('#txt').value = '';
+  drawAll();
+  toast(tipo === 'logro' ? 'Logro guardado en tu frasco' : 'Gratitud guardada en tu frasco');
+});
+$('#notas').addEventListener('click', e => {
+  const b = e.target.closest('.del');
+  if (!b) return;
+  if (!confirm('¿Borrar este momento del frasco?')) return;
+  notes = notes.filter(n => n.id !== +b.dataset.id);
+  store.set('gc_notes', notes);
+  drawAll();
+});
+function drawNotes() {
+  const box = $('#notas'); box.textContent = '';
+  const list = notes.filter(n => filtro === 'todas' || n.type === filtro);
+  if (!list.length) {
+    const p = document.createElement('p');
+    p.className = 'mute';
+    p.style.padding = '14px 0 4px';
+    p.textContent = 'Aún no hay momentos aquí. Añade el primero arriba.';
+    box.append(p);
+    return;
+  }
+  list.forEach(n => {
+    const r = document.createElement('div'); r.className = 'note';
+    const tg = document.createElement('span'); tg.className = 'tag ' + n.type; tg.textContent = n.type === 'logro' ? 'Logro' : 'Gratitud';
+    const p = document.createElement('p'); p.textContent = n.text;
+    const s = document.createElement('small'); s.textContent = new Date(n.date).toLocaleDateString('es', { day: 'numeric', month: 'short', year: 'numeric' });
+    p.append(s);
+    const d = document.createElement('button'); d.className = 'del'; d.dataset.id = n.id; d.textContent = 'Borrar';
+    r.append(tg, p, d); box.append(r);
+  });
+}
+function drawJar() {
+  const j = $('#jar'); j.textContent = '';
+  notes.slice(0, 45).reverse().forEach(n => {
+    const d = document.createElement('i');
+    d.className = 'dot' + (n.type === 'logro' ? ' logro' : '');
+    j.append(d);
+  });
+  $('#jarCount').textContent = notes.length ? notes.length + (notes.length === 1 ? ' momento guardado' : ' momentos guardados') : 'Tu frasco está vacío, por ahora.';
+}
+function drawAll() { drawJar(); drawNotes(); inicio(); }
+
+/* Metas */
+let metas = store.get('gc_metas', []), mFil = 'todas';
+function saveMetas() { store.set('gc_metas', metas); }
+function drawMetas() {
+  const done = metas.filter(m => m.done).length;
+  $('#mBar').style.width = (metas.length ? done / metas.length * 100 : 0) + '%';
+  $('#mProg').textContent = metas.length ? (done === metas.length ? 'Todas cumplidas. ¡Bien hecho!' : done + ' de ' + metas.length + ' cumplidas') : 'Aún no tienes metas. Escribe la primera arriba.';
+  const box = $('#mList'); box.textContent = '';
+  const list = metas.filter(m => mFil === 'todas' || (mFil === 'hechas') === m.done);
+  if (!list.length) {
+    const p = document.createElement('p');
+    p.className = 'mute';
+    p.style.padding = '16px 0';
+    p.textContent = metas.length ? 'No hay metas en esta lista.' : 'Tu lista está vacía.';
+    box.append(p);
+  }
+  list.forEach(m => {
+    const r = document.createElement('div'); r.className = 'meta' + (m.done ? ' done' : '');
+    const t = document.createElement('button'); t.className = 'tick' + (m.done ? ' on' : ''); t.dataset.t = m.id; t.textContent = m.done ? '✓' : '';
+    const p = document.createElement('p'); p.textContent = m.text;
+    const d = document.createElement('button'); d.className = 'del'; d.dataset.x = m.id; d.textContent = 'Borrar';
+    r.append(t, p, d); box.append(r);
+  });
+  inicio();
+}
+function addMeta() {
+  const v = $('#mTxt').value.trim();
+  if (!v) { toast('Escribe tu meta antes de añadirla.'); $('#mTxt').focus(); return; }
+  metas.unshift({ id: Date.now(), text: v, done: false });
+  saveMetas(); $('#mTxt').value = ''; drawMetas(); toast('Meta añadida');
+}
+$('#mAdd').addEventListener('click', addMeta);
+$('#mTxt').addEventListener('keydown', e => { if (e.key === 'Enter') addMeta(); });
+$('#mF').addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if (!b) return;
+  mFil = b.dataset.f;
+  $$('#mF .chip').forEach(c => c.classList.toggle('on', c === b));
+  drawMetas();
+});
+$('#mList').addEventListener('click', e => {
+  const t = e.target.closest('[data-t]'), x = e.target.closest('[data-x]');
+  if (t) {
+    const m = metas.find(k => String(k.id) === t.dataset.t);
+    m.done = !m.done;
+    saveMetas(); drawMetas();
+    if (m.done) toast('Meta cumplida. ¡Felicidades!');
+  }
+  if (x && confirm('¿Borrar esta meta?')) {
+    metas = metas.filter(k => String(k.id) !== x.dataset.x);
+    saveMetas(); drawMetas();
+  }
+});
+
+/* Música: enlaces propios + descarga directa en 1 toque (yt1s / ssyoutube / y2mate con enlace precargado) */
+const CATS = ["Alabanzas de paz", "Instrumental para orar", "Himnos clásicos"];
+let customTracks = store.get('gc_tracks_custom', []);
+function allTracks() {
+  return [...customTracks];
+}
+
+function isDirectMediaUrl(url) {
+  return /\.(mp3|wav|ogg|m4a|aac|flac|mp4|webm)(\?.*)?$/i.test((url || '').trim());
+}
+
+function extractYouTubeId(url) {
+  const clean = (url || '').trim();
+  const m = clean.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|v\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+
+function buildDirectDownloaderUrl(rawUrl) {
+  const clean = (rawUrl || '').trim();
+  const ytId = extractYouTubeId(clean);
+  if (ytId) {
+    // Abre directamente la página del video listo para pulsar Descargar MP4 sin pegar nada
+    return 'https://www.ssyoutube.com/watch?v=' + encodeURIComponent(ytId);
+  }
+  if (clean) {
+    return 'https://www.y2mate.com/youtube/' + encodeURIComponent(clean);
+  }
+  return 'https://www.y2mate.com/es/';
+}
+
+function openDownloader(url) {
+  const target = buildDirectDownloaderUrl(url);
+  window.open(target, '_blank', 'noopener,noreferrer');
+  toast(url ? 'Abriendo descarga directa en MP4...' : 'Abriendo descargador sencillo...');
+}
+
+let cur = null, fCat = 'Todas';
+const urlAudio = new Audio();
+
+function stopUrlAudio() {
+  urlAudio.pause();
+  urlAudio.currentTime = 0;
+}
+
+urlAudio.addEventListener('timeupdate', () => {
+  if (!urlAudio.duration) return;
+  $('#pBar').style.width = Math.min(100, (urlAudio.currentTime / urlAudio.duration) * 100) + '%';
+});
+urlAudio.addEventListener('ended', () => {
+  cur = null;
+  $('#pBar').style.width = '0';
+  drawMus();
+});
+
+function togglePlay(tr) {
+  if (!tr.src) return;
+  if (!isDirectMediaUrl(tr.src)) {
+    window.open(tr.src, '_blank', 'noopener,noreferrer');
+    toast('Abriendo video en el navegador...');
+    return;
+  }
+
+  $('#pTitle').textContent = tr.t;
+  $('#pCat').textContent = tr.c;
+  $('#player').classList.add('on');
+
+  if (cur === tr.id) {
+    if (urlAudio.paused) urlAudio.play().catch(() => toast('No se pudo reproducir el enlace.'));
+    else urlAudio.pause();
+  } else {
+    urlAudio.src = tr.src;
+    cur = tr.id;
+    urlAudio.play().catch(() => toast('No se pudo reproducir el enlace.'));
+  }
+  drawMus();
+}
+
+async function downloadTrack(tr) {
+  const safeBase = (tr.t || 'alabanza').trim().replace(/[\/:*?"<>|]+/g, '_') || 'alabanza';
+  if (!tr.src) {
+    openDownloader('');
+    return;
+  }
+  if (!isDirectMediaUrl(tr.src)) {
+    openDownloader(tr.src);
+    return;
+  }
+  const extMatch = tr.src.split('?')[0].match(/\.(mp3|wav|ogg|m4a|aac|flac|mp4|webm)$/i);
+  const ext = extMatch ? extMatch[0].toLowerCase() : '.mp4';
+  const fileName = safeBase + ext;
+  try {
+    const res = await fetch(tr.src);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('Descargando ' + fileName);
+  } catch (e) {
+    const a = document.createElement('a');
+    a.href = tr.src;
+    a.download = fileName;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    toast('Descarga iniciada: ' + fileName);
+  }
+}
+
+const ICON = {
+  play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+  pause: '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+  down: '<svg viewBox="0 0 24 24"><path d="M11 4h2v9l3-3 1.4 1.4L12 17l-5.4-5.6L8 10l3 3zM5 19h14v2H5z"/></svg>'
+};
+
+function isTrackPlaying(tr) {
+  if (cur !== tr.id) return false;
+  return Boolean(tr.src && isDirectMediaUrl(tr.src) && !urlAudio.paused);
+}
+
+function drawMus() {
+  const q = $('#q').value.trim().toLowerCase(), box = $('#lista');
+  box.textContent = '';
+  const list = allTracks().filter(t => (fCat === 'Todas' || t.c === fCat) && (!q || (t.t + ' ' + t.c).toLowerCase().includes(q)));
+  if (!list.length) {
+    const p = document.createElement('p');
+    p.className = 'mute';
+    p.style.padding = '16px 0';
+    p.textContent = 'No hay música guardada aún. Busca arriba o agrega un enlace.';
+    box.append(p);
+    return;
+  }
+  list.forEach(t => {
+    const on = isTrackPlaying(t);
+    const r = document.createElement('div');
+    r.className = 'track';
+    const subLabel = t.src
+      ? (isDirectMediaUrl(t.src) ? ' · Archivo directo' : ' · Bajar MP4 directo')
+      : ' · Enlace';
+    r.innerHTML =
+      '<button class="round" data-p="' + t.id + '" aria-label="' + (on ? 'Pausar' : 'Reproducir') + '">' + (on ? ICON.pause : ICON.play) + '</button>' +
+      '<div class="info"><b></b><span class="mute"></span></div>' +
+      '<button class="round ghost" data-d="' + t.id + '" aria-label="Descargar MP4">' + ICON.down + '</button>' +
+      '<button class="del" data-rm="' + t.id + '" aria-label="Quitar pista">Quitar</button>';
+    r.querySelector('b').textContent = t.t;
+    r.querySelector('.mute').textContent = t.c + subLabel;
+    box.append(r);
+  });
+}
+
+function chipsMus() {
+  const b = $('#fMus');
+  b.textContent = '';
+  ['Todas', ...CATS].forEach(c => {
+    const x = document.createElement('button');
+    x.className = 'chip' + (c === fCat ? ' on' : '');
+    x.textContent = c;
+    x.onclick = () => {
+      fCat = c;
+      chipsMus();
+      drawMus();
+    };
+    b.append(x);
+  });
+}
+
+function addCustomTrack() {
+  const title = $('#mTitleIn').value.trim();
+  const category = $('#mCatIn').value;
+  const src = $('#mUrlIn').value.trim();
+  if (!src) {
+    toast('Pega el enlace de la canción para guardar.');
+    $('#mUrlIn').focus();
+    return;
+  }
+  customTracks.unshift({
+    id: 'c_' + Date.now(),
+    t: title || 'Alabanza guardada',
+    c: category,
+    src,
+    custom: true
+  });
+  store.set('gc_tracks_custom', customTracks);
+  $('#mTitleIn').value = '';
+  $('#mUrlIn').value = '';
+  drawMus();
+  toast('Música guardada en la lista');
+}
+
+$('#openSearchBtn').addEventListener('click', () => {
+  const raw = ($('#q').value || '').trim();
+  const query = raw ? raw + ' alabanza cristiana' : 'musica cristiana alabanzas';
+  window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent(query), '_blank', 'noopener,noreferrer');
+});
+
+$('#openDlBtn').addEventListener('click', () => {
+  const typedUrl = $('#mUrlIn').value.trim();
+  if (!typedUrl) {
+    toast('Pega primero el enlace abajo en "Pega aquí el enlace de YouTube".');
+    $('#mUrlIn').focus();
+    return;
+  }
+  openDownloader(typedUrl);
+});
+
+$('#mAddTrackBtn').addEventListener('click', addCustomTrack);
+$('#q').addEventListener('input', drawMus);
+$('#lista').addEventListener('click', e => {
+  const p = e.target.closest('[data-p]');
+  const d = e.target.closest('[data-d]');
+  const rm = e.target.closest('[data-rm]');
+  if (p) {
+    const tr = allTracks().find(t => String(t.id) === p.dataset.p);
+    if (tr) togglePlay(tr);
+  }
+  if (d) {
+    const tr = allTracks().find(t => String(t.id) === d.dataset.d);
+    if (tr) downloadTrack(tr);
+  }
+  if (rm && confirm('¿Quitar esta canción de tu lista?')) {
+    if (cur === rm.dataset.rm) {
+      stopUrlAudio();
+      cur = null;
+      $('#player').classList.remove('on');
+    }
+    customTracks = customTracks.filter(t => String(t.id) !== rm.dataset.rm);
+    store.set('gc_tracks_custom', customTracks);
+    drawMus();
+    toast('Canción quitada');
+  }
+});
+
+chipsMus();
+drawMus();
+drawAll();
+drawMetas();
+</script>
+</body>
+</html>
